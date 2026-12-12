@@ -50,15 +50,7 @@ public final class UniversityApp {
     }
     private Connection connect() throws SQLException { return open(user, password); }
 
-    public static void main(String[] args) throws Exception {
-        if (args.length == 1 && args[0].equals("--verify")) {
-            String u = System.getenv("UMS_DB_USER"), p = System.getenv("UMS_DB_PASSWORD");
-            if (u == null || p == null) throw new IllegalStateException("Set UMS_DB_USER and UMS_DB_PASSWORD");
-            char[] chars = p.toCharArray();
-            try (Connection c = open(u, chars)) { DatabaseCheck.run(c); }
-            finally { Arrays.fill(chars, '\0'); }
-            return;
-        }
+    public static void main(String[] args) {
         SwingUtilities.invokeLater(UniversityApp::login);
     }
     private static void login() {
